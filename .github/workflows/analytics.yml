@@ -1,0 +1,25 @@
+name: Refresh profile analytics
+on:
+  push:
+    paths: ['stats.py', '.github/workflows/analytics.yml']
+  schedule:
+    - cron: '27 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 stats.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/analytics.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh profile analytics"
+            git push
+          fi
