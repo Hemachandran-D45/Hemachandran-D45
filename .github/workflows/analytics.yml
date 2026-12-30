@@ -1,7 +1,7 @@
 name: Refresh profile analytics
 on:
   push:
-    paths: ['stats.py', '.github/workflows/analytics.yml']
+    paths: ['README.md', 'stats.py', '.github/workflows/analytics.yml']
   schedule:
     - cron: '27 2 * * *'
   workflow_dispatch:
